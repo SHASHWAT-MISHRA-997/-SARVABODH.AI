@@ -1,0 +1,22 @@
+.env
+.tmp/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+
+# Local editor settings
+.vscode/
+
+# Generated checks and local captures
+desktop_live_check*.png
+desktop_readability_check.png
+mobile_check*.png
+effects_check.png
+sidebar_effects_check.png
+sidebar_effects_desktop.png

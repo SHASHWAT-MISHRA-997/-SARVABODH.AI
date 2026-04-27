@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.temp
+.env
+.venv/
+venv/
+.git/
+.gitignore
+.pytest_cache/
+.mypy_cache/
