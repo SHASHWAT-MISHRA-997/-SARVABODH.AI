@@ -1,7 +1,8 @@
 services:
   streamlit-app:
-    image: shashwatmishra062/advance-chat-assistant:latest
+    image: shashwatmishra062/sarvabodh-ai:latest
     build: .
+    restart: unless-stopped
     env_file:
       - .env
     ports:
@@ -9,7 +10,5 @@ services:
     environment:
       # Connects to the host machine's Ollama instance
       - OLLAMA_HOST=http://host.docker.internal:11434
-    volumes:
-      - .:/app
     extra_hosts:
       - "host.docker.internal:host-gateway"

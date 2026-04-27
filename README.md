@@ -263,8 +263,6 @@ SARVABODH.AI/
 ├── .streamlit/
 ├── brand_logo.png
 ├── right_panel_bg.jpeg
-├── ai.jpeg
-├── ml.jpeg
 └── LICENSE
 ```
 
@@ -306,7 +304,7 @@ http://localhost:8501
 ### Build
 
 ```bash
-docker build -t sarvabodh-ai:latest .
+docker build -t shashwatmishra062/sarvabodh-ai:latest .
 ```
 
 ### Run
@@ -317,7 +315,7 @@ docker run -d ^
   -p 8501:8501 ^
   --env-file .env ^
   -e OLLAMA_HOST=http://host.docker.internal:11434 ^
-  sarvabodh-ai:latest
+  shashwatmishra062/sarvabodh-ai:latest
 ```
 
 ### Stop
@@ -331,6 +329,19 @@ docker rm sarvabodh-ai
 
 ```bash
 docker compose up --build
+```
+
+### Docker Hub
+
+```bash
+docker login
+docker push shashwatmishra062/sarvabodh-ai:latest
+```
+
+### Pull From Docker Hub
+
+```bash
+docker pull shashwatmishra062/sarvabodh-ai:latest
 ```
 
 ---
