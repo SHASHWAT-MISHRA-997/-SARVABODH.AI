@@ -1,252 +1,418 @@
 # SARVABODH.AI
 
 <p align="center">
-  <img src="brand_logo.png" alt="SARVABODH.AI logo" width="140" />
+  <img src="brand_logo.png" alt="SARVABODH.AI logo" width="160" />
 </p>
 
 <p align="center">
-  <strong>A professional AI workspace for chat, document analysis, website review, media workflows, translation, and SQL generation.</strong>
+  <strong>A premium AI workspace for conversation, document intelligence, website understanding, media analysis, translation, SQL generation, and voice-first interaction.</strong>
 </p>
 
 <p align="center">
-  Built by <strong>Shashwat Mishra</strong>
+  Designed and developed by <strong>Shashwat Mishra</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Streamlit-App-red?style=for-the-badge" alt="Streamlit" />
-  <img src="https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge" alt="Ollama" />
-  <img src="https://img.shields.io/badge/OpenRouter-Cloud%20Fallback-blue?style=for-the-badge" alt="OpenRouter" />
-  <img src="https://img.shields.io/badge/Groq-Optional%20Fallback-orange?style=for-the-badge" alt="Groq" />
-  <img src="https://img.shields.io/badge/Python-3.12+-green?style=for-the-badge" alt="Python" />
+  <img src="https://img.shields.io/badge/Frontend-Streamlit-EA4335?style=for-the-badge" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Inference-Ollama-111111?style=for-the-badge" alt="Ollama" />
+  <img src="https://img.shields.io/badge/Vector%20Store-Qdrant-FF4F8B?style=for-the-badge" alt="Qdrant" />
+  <img src="https://img.shields.io/badge/Fallback-OpenRouter%20%7C%20Groq-2563EB?style=for-the-badge" alt="Cloud fallback" />
+  <img src="https://img.shields.io/badge/Audio-Faster%20Whisper%20%7C%20TTS-059669?style=for-the-badge" alt="Audio stack" />
+  <img src="https://img.shields.io/badge/Python-3.12+-F59E0B?style=for-the-badge" alt="Python" />
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/A2i7E-u_wKs">Demo Video</a>
 </p>
 
 ---
 
-## Overview
+## Executive Summary
 
-SARVABODH.AI is a Streamlit-based AI application designed to bring multiple practical workflows into one clean interface:
+SARVABODH.AI is a unified AI operations workspace built to bring practical, high-value workflows into one polished interface. It combines local-first inference, source-grounded answers, document and website understanding, video-based analysis, multilingual translation, text-to-SQL generation, and voice playback into a single Streamlit application.
 
-- direct AI chat
-- document question answering
-- website content extraction and review
-- video audio extraction for follow-up analysis
-- translation
-- text-to-SQL generation
-- AI voice playback for responses
+The product is designed around one simple principle:
 
-The app is built to prefer local inference through Ollama when available, then gracefully fall back to cloud providers when configured.
+**make advanced AI workflows feel immediate, useful, and production-oriented for real users.**
 
 ---
 
-## What The App Does
+## Why SARVABODH.AI Exists
 
-### 1. Chat With AI Bot
+Most AI applications solve one narrow use case at a time. SARVABODH.AI was built to deliver an integrated workspace where a user can:
 
-- Text-first conversation interface
-- Timestamped conversation history
-- Optional `AI Voice` playback toggle
-- Responses are currently forced to English for consistency
+- chat with an assistant
+- question uploaded documents
+- inspect websites
+- analyze media files
+- translate text and files
+- generate SQL from natural language
+- listen to spoken responses in real time
 
-### 2. Chat With Documents
+Instead of switching across fragmented tools, the user stays inside one environment with one consistent experience.
 
-Supports:
+---
 
-- PDF
-- DOCX
-- PPTX
-- XLSX
+## Experience Highlights
 
-Workflow:
+- Local-first architecture with Ollama as the preferred inference layer
+- Cloud fallback support through OpenRouter and Groq
+- Source-grounded contextual answers using Qdrant retrieval
+- Support for document, website, media, translation, SQL, and research workflows
+- Real-time AI voice playback with layered TTS fallback logic
+- Silent-video support through analyzed key frames
+- File translation support across `PDF`, `DOCX`, `PPTX`, `XLSX`, and `TXT`
+- Best-effort layout-preserving PDF translation flow using PyMuPDF
 
-- upload one or more files
-- extract text
-- ask contextual questions against the extracted content
-- review a persistent chat history for the session
+---
 
-### 3. Chat With Websites
+## Core Modules
 
-Workflow:
+### 1. Conversational AI
 
-- enter a URL
-- fetch visible website text
-- review extracted content
-- ask follow-up questions grounded in the fetched page text
+- Clean chat interface with timestamped history
+- Local model preference through Ollama
+- Cloud failover when local inference is unavailable
+- Streaming answers with live voice playback support
 
-### 4. Chat With Media
+### 2. Document Intelligence
 
-Current media workflow:
+Supported formats:
 
-- upload a video file (`mp4`, `avi`, `mov`)
-- extract audio from the video
-- review extracted audio inside the UI
+- `PDF`
+- `DOCX`
+- `PPTX`
+- `XLSX`
 
-Current limitation:
+Capabilities:
 
-- follow-up video questions are not fully transcribed and answered yet
-- the UI warns that transcription for video questions is not implemented
+- text extraction
+- chunking and embedding
+- indexed retrieval through Qdrant
+- question answering grounded in uploaded content
+
+### 3. Website Intelligence
+
+Capabilities:
+
+- URL normalization and fetch retries
+- page text extraction
+- title, metadata, headings, lists, and table extraction
+- YouTube URL handling with transcript-aware enrichment where available
+- contextual follow-up Q&A
+
+### 4. Media Intelligence
+
+Supported formats:
+
+- `MP4`
+- `AVI`
+- `MOV`
+
+Capabilities:
+
+- audio extraction
+- speech transcription when audio exists
+- silent-video fallback through sampled key-frame analysis
+- frame thumbnails in the UI
+- frame-based question answering
 
 ### 5. AI Translator
 
-Supports:
+Capabilities:
 
-- raw text translation
-- PDF text extraction before translation
+- plain-text translation
+- file translation
+- chunked translation for long inputs
+- same-format output for supported files
+- stronger structure preservation for `DOCX`, `PPTX`, and `XLSX`
+- layout-preserving PDF replacement strategy with best-effort fidelity
 
-Current target language options in the UI:
+Supported output workflows:
 
-- `en`
-- `hi`
-- `es`
-- `fr`
-- `de`
-- `bn`
-- `ta`
-- `te`
+- `PDF -> PDF`
+- `DOCX -> DOCX`
+- `PPTX -> PPTX`
+- `XLSX -> XLSX`
+- `TXT -> TXT`
 
-### 6. Text To SQL
+### 6. Text to SQL
 
-Workflow:
+Capabilities:
 
-- enter a natural language query
-- convert the query into SQL
-- display the generated statement in a formatted code block
+- natural-language query conversion
+- SQL-only response cleanup
+- local-first generation with cloud fallback
+
+### 7. Research Workflow
+
+Capabilities:
+
+- indexed-source selection
+- retrieval-backed reasoning
+- LangGraph-driven orchestration
+- optional CrewAI-based research support
 
 ---
 
-## Feature Summary
+## Feature Matrix
 
-| Area | Capability | Status |
+| Domain | Capability | Status |
 |---|---|---|
 | Chat | General AI conversation | Available |
-| Chat | AI voice playback | Available |
-| Chat | Voice input | Removed |
-| Documents | PDF/DOCX/PPTX/XLSX extraction | Available |
-| Documents | Contextual Q&A | Available |
-| Websites | URL text extraction | Available |
-| Websites | Contextual Q&A | Available |
-| Media | Video upload | Available |
-| Media | Audio extraction from video | Available |
-| Media | Audio-based Q&A from video | Partial |
-| Translation | Text translation | Available |
-| Translation | PDF translation | Available |
+| Chat | Streaming answers | Available |
+| Chat | Voice playback | Available |
+| Documents | Source extraction | Available |
+| Documents | Indexed retrieval Q&A | Available |
+| Websites | Web content extraction | Available |
+| Websites | Website Q&A | Available |
+| Websites | YouTube transcript-aware enrichment | Available |
+| Media | Audio extraction | Available |
+| Media | Audio transcription | Available |
+| Media | Silent-video frame analysis | Available |
+| Media | Frame-based question answering | Available |
+| Translation | Long-text translation | Available |
+| Translation | Same-format file output | Available |
+| Translation | Best-effort PDF layout preservation | Available |
 | SQL | Natural language to SQL | Available |
-| Backend | Local Ollama preference | Available |
-| Backend | OpenRouter fallback | Available when configured |
-| Backend | Groq fallback | Available when configured |
-| Voice | Gemini TTS fallback chain | Available when configured |
-| Voice | ElevenLabs TTS fallback chain | Available when configured |
+| Research | Qdrant-backed retrieval research | Available |
+| Voice | Multi-provider TTS fallback | Available |
 
 ---
 
-## User Workflow
+## Product Flow
 
 ```mermaid
 flowchart TD
-    A[User opens SARVABODH.AI] --> B{Choose task}
-    B --> C[Chat With AI Bot]
-    B --> D[Chat With Documents]
-    B --> E[Chat With Websites]
-    B --> F[Chat With Media]
-    B --> G[AI Translator]
-    B --> H[Text To SQL]
+    A[User opens SARVABODH.AI] --> B{Choose workflow}
+    B --> C[Chat]
+    B --> D[Documents]
+    B --> E[Websites]
+    B --> F[Media]
+    B --> G[Translate]
+    B --> H[SQL]
+    B --> I[Research]
 
-    C --> C1[Type message]
-    C1 --> C2[LLM response]
-    C2 --> C3[Optional AI Voice playback]
+    C --> C1[Type prompt]
+    C1 --> C2[Generate streamed answer]
+    C2 --> C3[Optional voice playback]
 
-    D --> D1[Upload PDF DOCX PPTX XLSX]
-    D1 --> D2[Extract text]
-    D2 --> D3[Ask document questions]
-    D3 --> D4[Receive contextual answers]
+    D --> D1[Upload files]
+    D1 --> D2[Extract and index text]
+    D2 --> D3[Ask source-grounded questions]
 
     E --> E1[Enter URL]
-    E1 --> E2[Fetch visible page text]
-    E2 --> E3[Ask follow-up questions]
-    E3 --> E4[Receive contextual answers]
+    E1 --> E2[Fetch and structure page]
+    E2 --> E3[Ask contextual questions]
 
     F --> F1[Upload video]
-    F1 --> F2[Extract audio]
-    F2 --> F3[Review extracted audio]
-    F3 --> F4[Video follow-up UI]
+    F1 --> F2[Extract audio if present]
+    F2 --> F3[Transcribe audio or analyze frames]
+    F3 --> F4[Ask video questions]
 
-    G --> G1[Enter text or upload PDF]
-    G1 --> G2[Select target language]
-    G2 --> G3[Translate]
+    G --> G1[Enter text or upload file]
+    G1 --> G2[Choose target language]
+    G2 --> G3[Return translated output]
 
-    H --> H1[Enter natural language query]
+    H --> H1[Enter natural language request]
     H1 --> H2[Generate SQL]
+
+    I --> I1[Select indexed sources]
+    I1 --> I2[Retrieve evidence]
+    I2 --> I3[Generate research answer]
 ```
 
 ---
 
-## System Block Diagram
+## System Architecture
 
 ```mermaid
 flowchart LR
-    UI[Streamlit UI] --> CHAT[Chat Controller]
-    UI --> DOC[Document Processing]
-    UI --> WEB[Website Extraction]
-    UI --> MEDIA[Media Processing]
-    UI --> TRANS[Translation]
-    UI --> SQL[Text to SQL]
-    UI --> VOICE[AI Voice Playback]
+    USER[User] --> UI[Streamlit Interface]
 
-    DOC --> PDF[PyPDF2]
-    DOC --> WORD[python-docx]
-    DOC --> PPT[pptx]
-    DOC --> XLS[pandas]
+    UI --> CHAT[Chat Engine]
+    UI --> DOCS[Document Pipeline]
+    UI --> WEB[Website Pipeline]
+    UI --> MEDIA[Media Pipeline]
+    UI --> TRANS[Translation Pipeline]
+    UI --> SQL[SQL Generator]
+    UI --> RESEARCH[Research Agent]
+    UI --> VOICE[Voice Layer]
 
-    WEB --> BS[BeautifulSoup]
-    WEB --> REQ[requests]
-
-    MEDIA --> MOVIEPY[MoviePy]
-    MEDIA --> AUDIO[Speech / Audio helpers]
-
-    TRANS --> DT[deep-translator]
+    CHAT --> LLM[LLM Routing Layer]
+    DOCS --> EXTRACT[Extraction Layer]
+    WEB --> FETCH[Fetch and Parse Layer]
+    MEDIA --> AUDIO[Audio + Frame Analysis]
+    TRANS --> TRANSLATE[Translation Engine]
     SQL --> LLM
-    CHAT --> LLM
+    RESEARCH --> RETRIEVE[Retrieval Layer]
+
+    EXTRACT --> QDRANT[Qdrant Vector Store]
+    FETCH --> QDRANT
+    AUDIO --> QDRANT
+    RETRIEVE --> QDRANT
 
     LLM --> OLLAMA[Ollama Local Models]
-    LLM --> OPENROUTER[OpenRouter Fallback]
-    LLM --> GROQ[Groq Fallback]
+    LLM --> OPENROUTER[OpenRouter]
+    LLM --> GROQ[Groq]
 
     VOICE --> GEMINI[Gemini TTS]
-    VOICE --> ELEVEN[ElevenLabs TTS]
+    VOICE --> ELEVEN[ElevenLabs]
     VOICE --> GTTS[gTTS]
     VOICE --> BROWSER[Browser SpeechSynthesis]
 ```
 
 ---
 
-## Response Pipeline
+## Block Diagram
 
-### Text Response Order
+```mermaid
+flowchart TB
+    subgraph Presentation
+        UI1[Chat UI]
+        UI2[Document UI]
+        UI3[Website UI]
+        UI4[Media UI]
+        UI5[Translator UI]
+        UI6[SQL UI]
+        UI7[Research UI]
+    end
 
-1. Ollama local model
-2. OpenRouter fallback
-3. Groq fallback
-4. User-facing temporary unavailability message if all providers fail
+    subgraph Application
+        APP[Streamlit App Controller]
+        STATE[Session State]
+        ROUTER[Task Routing]
+    end
 
-### Voice Response Order
+    subgraph Intelligence
+        LLM1[Ollama]
+        LLM2[OpenRouter]
+        LLM3[Groq]
+        RET[Qdrant Retrieval]
+        LG[LangGraph]
+        CA[CrewAI]
+    end
 
-1. Gemini TTS
-2. ElevenLabs TTS
-3. gTTS
-4. Browser voice fallback
+    subgraph Processing
+        DOCXPROC[Document Extractors]
+        WEBPROC[Web Extraction]
+        MEDPROC[Audio and Frame Analysis]
+        TRPROC[Translation Engine]
+        SQLPROC[SQL Prompting]
+        TTS[TTS and Speech Output]
+    end
 
-Notes:
+    UI1 --> APP
+    UI2 --> APP
+    UI3 --> APP
+    UI4 --> APP
+    UI5 --> APP
+    UI6 --> APP
+    UI7 --> APP
 
-- Hinglish voice handling has custom normalization for better pronunciation
-- `SARVABODH.AI` is normalized for better spoken pronunciation
+    APP --> STATE
+    APP --> ROUTER
+
+    ROUTER --> DOCXPROC
+    ROUTER --> WEBPROC
+    ROUTER --> MEDPROC
+    ROUTER --> TRPROC
+    ROUTER --> SQLPROC
+    ROUTER --> TTS
+    ROUTER --> RET
+    ROUTER --> LLM1
+    ROUTER --> LLM2
+    ROUTER --> LLM3
+    ROUTER --> LG
+    ROUTER --> CA
+```
 
 ---
 
-## Current Architecture Notes
+## Request Lifecycle
 
-- The app is a single-file Streamlit application centered around `app.py`
-- Session state is used for chat histories, UI state, and voice state
-- Provider configuration is loaded from environment variables or Streamlit secrets
-- Voice playback is browser-assisted through injected client-side audio logic
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as Streamlit UI
+    participant A as App Logic
+    participant R as Retrieval Layer
+    participant M as Model Router
+    participant V as Voice Layer
+
+    U->>S: Submit prompt or file
+    S->>A: Trigger workflow
+    A->>R: Retrieve relevant indexed context
+    R-->>A: Return grounded excerpts
+    A->>M: Build final model request
+    M-->>A: Stream answer
+    A-->>S: Render streamed response
+    A->>V: Prepare optional speech
+    V-->>S: Play audio in browser
+```
+
+---
+
+## Architecture Notes
+
+- The application is centered around a Streamlit runtime with a single primary controller file: `app.py`
+- Session state handles chat history, workflow state, voice state, and active media context
+- Indexed content is stored in Qdrant to support retrieval-backed answers
+- Ollama is preferred for local inference to keep the workspace local-first
+- Cloud providers are used as fallback layers rather than the default path
+- Media analysis supports both audio-based and frame-based understanding
+- Translation uses layered providers and file-type-specific preservation strategies
+
+---
+
+## Technology Stack
+
+### Interface and Application Runtime
+
+- Streamlit
+- Python 3.12+
+
+### LLM and Reasoning Layer
+
+- Ollama
+- OpenRouter
+- Groq
+- LangGraph
+- CrewAI
+
+### Retrieval and Source Grounding
+
+- Qdrant
+- LangChain text splitters
+- Ollama embeddings
+
+### Document and File Processing
+
+- PyPDF2
+- PyMuPDF
+- python-docx
+- python-pptx
+- openpyxl
+- pandas
+
+### Website and Content Extraction
+
+- requests
+- BeautifulSoup
+- youtube-transcript-api
+
+### Media and Audio
+
+- MoviePy
+- faster-whisper
+- Pillow
+
+### Voice Output
+
+- Gemini TTS
+- ElevenLabs
+- gTTS
+- Browser SpeechSynthesis
 
 ---
 
@@ -254,44 +420,46 @@ Notes:
 
 ```text
 SARVABODH.AI/
-├── app.py
-├── README.md
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-├── apt.txt
-├── .streamlit/
-├── brand_logo.png
-├── right_panel_bg.jpeg
-└── LICENSE
+|-- app.py
+|-- README.md
+|-- requirements.txt
+|-- Dockerfile
+|-- docker-compose.yml
+|-- apt.txt
+|-- .streamlit/
+|   `-- config.toml
+|-- brand_logo.png
+|-- right_panel_bg.jpeg
+|-- LICENSE
+|-- .dockerignore
+`-- .gitignore
 ```
 
 ---
 
-## Installation
+## Local Setup
 
-### Local Python Setup
+### Prerequisites
 
-#### Prerequisites
+- Python 3.12 or newer
+- `pip`
+- FFmpeg
+- Optional local Ollama installation
+- Optional API keys for OpenRouter, Groq, Gemini, and ElevenLabs
 
-- Python 3.12 or newer recommended
-- pip
-- FFmpeg available on the machine for media processing
-- Optional: Ollama installed locally
-
-#### Install
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-#### Run
+### Run the App
 
 ```bash
 streamlit run app.py
 ```
 
-App URL:
+Open:
 
 ```text
 http://localhost:8501
@@ -299,7 +467,7 @@ http://localhost:8501
 
 ---
 
-## Docker Setup
+## Docker Deployment
 
 ### Build
 
@@ -318,18 +486,10 @@ docker run -d ^
   shashwatmishra062/sarvabodh-ai:latest
 ```
 
-### Stop
-
-```bash
-docker stop SARVABODH.AI
-docker rm SARVABODH.AI
-```
-
-### Docker Compose
+### Compose
 
 ```bash
 set IMAGE_NAME=shashwatmishra062/sarvabodh-ai:latest
-docker compose pull
 docker compose up --build
 ```
 
@@ -341,215 +501,101 @@ docker build -t shashwatmishra062/sarvabodh-ai:latest .
 docker push shashwatmishra062/sarvabodh-ai:latest
 ```
 
-### Pull From Docker Hub
-
-```bash
-docker pull shashwatmishra062/sarvabodh-ai:latest
-```
-
-Container name is set to `SARVABODH.AI`, while the Docker Hub image name stays lowercase for registry compatibility.
-
 ---
 
-## Environment Variables
+## Environment Configuration
 
-The app reads configuration from:
+The application reads configuration from:
 
 - `.env`
 - Streamlit secrets
 - runtime environment variables
 
-### Core LLM Settings
+### Core Model Settings
 
 | Variable | Purpose | Example |
 |---|---|---|
-| `OLLAMA_HOST` | Local Ollama server URL | `http://localhost:11434` |
-| `OLLAMA_MODEL` | Preferred local model | `gemma3:4b` |
-| `OPENROUTER_API_KEY` | OpenRouter fallback access | `...` |
-| `OPENROUTER_MODELS` | Comma-separated OpenRouter models | `meta-llama/...` |
-| `GROQ_API_KEY` | Groq fallback access | `...` |
-| `GROQ_MODELS` | Comma-separated Groq models | `llama-3.1-8b-instant,...` |
-| `MAX_CLOUD_CONTEXT_CHARS` | Context truncation size | `12000` |
+| `OLLAMA_HOST` | Local Ollama URL | `http://localhost:11434` |
+| `OLLAMA_MODEL` | Preferred local chat model | `gemma3:4b` |
+| `OLLAMA_EMBED_MODEL` | Preferred embedding model | `nomic-embed-text` |
+| `OPENROUTER_API_KEY` | OpenRouter access | `...` |
+| `OPENROUTER_MODELS` | OpenRouter model list | `meta-llama/...` |
+| `GROQ_API_KEY` | Groq access | `...` |
+| `GROQ_MODELS` | Groq model list | `llama-3.1-8b-instant,...` |
+| `QDRANT_URL` | Qdrant service URL | `http://qdrant:6333` |
+| `LANGGRAPH_SQLITE_PATH` | LangGraph checkpoint path | `/app/.runtime/langgraph_state.db` |
 
 ### Voice Settings
 
 | Variable | Purpose | Example |
 |---|---|---|
-| `GEMINI_API_KEY` | Gemini TTS access | `...` |
-| `GEMINI_TTS_MODEL` | Gemini voice model | `gemini-3.1-flash-tts-preview` |
-| `GEMINI_TTS_VOICE` | Gemini prebuilt voice | `Charon` |
-| `ELEVENLABS_API_KEY` | ElevenLabs API key | `...` |
-| `ELEVEN_LAB_API_KEY` | Supported alias for ElevenLabs key | `...` |
-| `ELEVENLABS_BASE_URL` | ElevenLabs API base URL | `https://api.elevenlabs.io` |
+| `GEMINI_API_KEY` | Gemini TTS key | `...` |
+| `GEMINI_TTS_MODEL` | Gemini speech model | `gemini-3.1-flash-tts-preview` |
+| `GEMINI_TTS_VOICE` | Gemini voice | `Charon` |
+| `ELEVENLABS_API_KEY` | ElevenLabs key | `...` |
+| `ELEVEN_LAB_API_KEY` | Alias for ElevenLabs key | `...` |
+| `ELEVENLABS_BASE_URL` | ElevenLabs endpoint | `https://api.elevenlabs.io` |
 | `ELEVENLABS_TTS_MODEL` | ElevenLabs model | `eleven_multilingual_v2` |
-| `ELEVENLABS_VOICE_ID` | Optional pinned voice | `...` |
-| `ELEVENLABS_OUTPUT_FORMAT` | Audio output format | `mp3_44100_128` |
-
----
-
-## Streamlit Cloud Setup
-
-Put secrets in Streamlit Cloud under:
-
-`App Settings -> Secrets`
-
-Example:
-
-```toml
-OLLAMA_HOST = "http://host.docker.internal:11434"
-OLLAMA_MODEL = "gemma3:4b"
-
-OPENROUTER_API_KEY = "your_openrouter_key"
-OPENROUTER_MODELS = "meta-llama/llama-3.1-8b-instruct:free,mistralai/mistral-7b-instruct:free,google/gemma-2-9b-it:free"
-
-GROQ_API_KEY = "your_groq_key"
-GROQ_MODELS = "llama-3.1-8b-instant,llama3-8b-8192"
-
-GEMINI_API_KEY = "your_gemini_key"
-GEMINI_TTS_MODEL = "gemini-3.1-flash-tts-preview"
-GEMINI_TTS_VOICE = "Charon"
-
-ELEVENLABS_API_KEY = "your_elevenlabs_key"
-ELEVENLABS_TTS_MODEL = "eleven_multilingual_v2"
-ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128"
-```
-
----
-
-## End-to-End Workflow Details
-
-### Chat With AI Bot
-
-1. User enters a text prompt
-2. App builds the response style prompt
-3. App sends the request to the text backend
-4. Local Ollama is attempted first
-5. If local response is unavailable, cloud fallback is attempted
-6. Answer is streamed into the chat UI
-7. If `AI Voice` is enabled, the spoken output pipeline is triggered
-
-### Chat With Documents
-
-1. User uploads one or more files
-2. File type-specific extraction functions read the contents
-3. Extracted text is merged into one working context
-4. User asks a question
-5. The app sends both the question and extracted content into the chat pipeline
-6. A contextual answer is returned and saved to history
-
-### Chat With Websites
-
-1. User enters a URL
-2. App fetches the webpage
-3. BeautifulSoup extracts readable content
-4. User asks a contextual question
-5. Response is generated against the captured website text
-
-### Chat With Media
-
-1. User uploads a video
-2. MoviePy extracts audio
-3. Audio preview is rendered
-4. Follow-up question field is shown
-5. Current implementation warns that full transcription-backed video Q&A is not yet implemented
-
-### AI Translator
-
-1. User enters text or uploads a PDF
-2. PDF text is extracted if needed
-3. Target language is selected
-4. `deep-translator` performs the translation
-5. Translated result is displayed
-
-### Text To SQL
-
-1. User enters a natural language query
-2. Prompt is sent to the LLM conversion path
-3. SQL-only output is cleaned
-4. SQL is rendered in a code block
-
----
-
-## Technologies Used
-
-### Frontend
-
-- Streamlit
-
-### LLM and Inference
-
-- Ollama
-- OpenRouter
-- Groq
-
-### Voice and Audio
-
-- Gemini TTS
-- ElevenLabs
-- gTTS
-- Browser SpeechSynthesis
-- MoviePy
-
-### File and Content Processing
-
-- PyPDF2
-- python-docx
-- python-pptx
-- pandas
-- BeautifulSoup
-- requests
-- deep-translator
+| `ELEVENLABS_VOICE_ID` | Fixed voice ID | `...` |
+| `ELEVENLABS_OUTPUT_FORMAT` | Audio format | `mp3_44100_128` |
 
 ---
 
 ## Supported Inputs
 
-### Files
+### Documents
 
-- PDF
-- DOCX
-- PPTX
-- XLSX
-- MP4
-- AVI
-- MOV
+- `PDF`
+- `DOCX`
+- `PPTX`
+- `XLSX`
+- `TXT`
 
-### URL Input
+### Media
 
-- public website URLs reachable from the runtime environment
+- `MP4`
+- `AVI`
+- `MOV`
 
-### Text Input
+### Web
 
-- chat prompts
+- public URLs
+- YouTube video URLs
+
+### Prompts
+
+- conversational prompts
+- contextual document questions
+- contextual website questions
+- video and frame-based questions
 - translation requests
-- SQL generation prompts
+- SQL requests
+- research questions
 
 ---
 
-## Known Limitations
+## Known Constraints
 
-- Video follow-up Q&A is not fully implemented after audio extraction
-- The app is primarily centered around one large `app.py` file rather than modular packages
-- Voice quality depends on which providers and local browser voices are configured
-- Cloud fallback providers require valid API keys
-- The application currently forces text answers to English
+- Exact pixel-perfect PDF translation fidelity cannot be guaranteed because PDF is not a fully editable source format
+- PDF translation aims for strong layout preservation, not mathematical identity
+- Voice quality depends on configured providers and browser playback support
+- Cloud failover requires valid external API credentials
+- The application is still primarily centered around one large `app.py` file
 
 ---
 
-## Recommended Improvements
+## Roadmap
 
-- split `app.py` into feature modules
-- add automated tests for extraction and provider fallback paths
-- persist conversations beyond the Streamlit session
-- implement full audio transcription-backed media Q&A
-- add status indicators for active text provider and active voice provider
-- add richer error reporting for provider failures
+- Modularize `app.py` into domain-specific packages
+- Add automated tests for retrieval, translation, and media pipelines
+- Expand PDF fidelity with richer layout-aware replacement heuristics
+- Add source previews and richer citations across more workflows
+- Add persistent conversation storage beyond the Streamlit session
+- Add provider health indicators inside the UI
 
 ---
 
 ## Demo
-
-### Working Video
 
 <p align="center">
   <a href="https://youtu.be/A2i7E-u_wKs">
@@ -559,14 +605,15 @@ ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128"
 
 ---
 
-## License
+## Author
 
-This project is licensed under the Apache-2.0 License. See [LICENSE](LICENSE) for details.
+**Shashwat Mishra**
+
+- Builder of SARVABODH.AI
+- Focused on AI systems, robotics, automation, and intelligent product engineering
 
 ---
 
-## Credits
+## License
 
-Created and developed by **Shashwat Mishra**.
-
-If you use or extend this project, please preserve appropriate credit.
+This project is licensed under the Apache-2.0 License. See [LICENSE](LICENSE) for details.
