@@ -1,8 +1,1 @@
-mpg321
-
-build-essential
-libopenblas-dev
-liblapack-dev
-gfortran
-espeak
-mbrola
+ffmpeg

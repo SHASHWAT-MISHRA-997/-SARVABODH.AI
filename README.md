@@ -311,7 +311,7 @@ docker build -t shashwatmishra062/sarvabodh-ai:latest .
 
 ```bash
 docker run -d ^
-  --name sarvabodh-ai ^
+  --name SARVABODH.AI ^
   -p 8501:8501 ^
   --env-file .env ^
   -e OLLAMA_HOST=http://host.docker.internal:11434 ^
@@ -321,13 +321,15 @@ docker run -d ^
 ### Stop
 
 ```bash
-docker stop sarvabodh-ai
-docker rm sarvabodh-ai
+docker stop SARVABODH.AI
+docker rm SARVABODH.AI
 ```
 
 ### Docker Compose
 
 ```bash
+set IMAGE_NAME=shashwatmishra062/sarvabodh-ai:latest
+docker compose pull
 docker compose up --build
 ```
 
@@ -335,6 +337,7 @@ docker compose up --build
 
 ```bash
 docker login
+docker build -t shashwatmishra062/sarvabodh-ai:latest .
 docker push shashwatmishra062/sarvabodh-ai:latest
 ```
 
@@ -343,6 +346,8 @@ docker push shashwatmishra062/sarvabodh-ai:latest
 ```bash
 docker pull shashwatmishra062/sarvabodh-ai:latest
 ```
+
+Container name is set to `SARVABODH.AI`, while the Docker Hub image name stays lowercase for registry compatibility.
 
 ---
 
@@ -483,14 +488,7 @@ ELEVENLABS_OUTPUT_FORMAT = "mp3_44100_128"
 - ElevenLabs
 - gTTS
 - Browser SpeechSynthesis
-- SpeechRecognition
-- PyAudio
 - MoviePy
-
-### NLP and Analysis
-
-- spaCy
-- Transformers
 
 ### File and Content Processing
 

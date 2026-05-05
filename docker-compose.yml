@@ -1,14 +1,37 @@
 services:
   streamlit-app:
-    image: shashwatmishra062/sarvabodh-ai:latest
+    container_name: SARVABODH.AI
+    image: ${IMAGE_NAME:-shashwatmishra062/sarvabodh-ai:latest}
     build: .
     restart: unless-stopped
     env_file:
       - .env
     ports:
+      - "80:8501"
       - "8501:8501"
     environment:
       # Connects to the host machine's Ollama instance
       - OLLAMA_HOST=http://host.docker.internal:11434
+      - OLLAMA_EMBED_MODEL=nomic-embed-text
+      - QDRANT_URL=http://qdrant:6333
+      - LANGGRAPH_SQLITE_PATH=/app/.runtime/langgraph_state.db
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    depends_on:
+      - qdrant
+    volumes:
+      - streamlit_runtime:/app/.runtime
+
+  qdrant:
+    container_name: SARVABODH.AI-QDRANT
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:
+  streamlit_runtime:
